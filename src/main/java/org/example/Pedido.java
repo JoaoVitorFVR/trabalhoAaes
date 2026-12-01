@@ -58,7 +58,6 @@ public class Pedido extends Observable implements Iterable<Produto> {
         this.descontoPercentual = descontoPercentual;
     }
 
-    // Iterator
     public Iterator<Produto> iterator() {
         return itens.iterator();
     }
@@ -71,13 +70,11 @@ public class Pedido extends Observable implements Iterable<Produto> {
         return total;
     }
 
-    // Observer: avisa o cliente do estado atual
     public void confirmar() {
         setChanged();
         notifyObservers();
     }
 
-    // State: troca o estado e avisa o cliente
     public void setEstado(PedidoEstado estado) {
         this.estado = estado;
         setChanged();
